@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* Tokens from tokyodev.com (computed styles, 8 Dec 2026): Inter throughout (900 for page titles),
+   slate-900 #0f172a text and footer, slate-600 #475569 body, slate-100 #f1f5f9 panels, white page,
+   indigo-600 #4f46e5 for links and buttons. */
+@theme {
+  --color-ink: #0f172a;
+  --color-body: #475569;
+  --color-mist: #f1f5f9;
+  --color-line: #e2e8f0;
+  --color-indigo: #4f46e5;
+  --color-indigo-dark: #4338ca;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+html { background: #fff; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); color: #0f172a; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+@layer base { h1, h2, h3 { text-wrap: balance; } p { text-wrap: pretty; } }
+::selection { background: var(--color-indigo); color: #fff; }
+:focus-visible { outline: 2px solid var(--color-indigo); outline-offset: 3px; }
+.logo svg { width: 100%; height: auto; display: block; }
+.logo svg, .logo path { fill: currentColor; }
+
+input[type="range"].scrub { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; }
+input[type="range"].scrub::-webkit-slider-runnable-track { height: 6px; background: transparent; }
+input[type="range"].scrub::-moz-range-track { height: 6px; background: transparent; }
+input[type="range"].scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 999px; background: #fff; border: 5px solid #4f46e5; margin-top: -8px; box-shadow: 0 1px 3px rgba(15,23,42,.3); }
+input[type="range"].scrub::-moz-range-thumb { width: 14px; height: 14px; border-radius: 999px; background: #fff; border: 5px solid #4f46e5; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
